@@ -150,7 +150,12 @@ def main() -> None:
     a.add_argument("sources", nargs="+")
     r = sub.add_parser("remove", help="delete songs by number from 'list' (e.g. 3 7-9)")
     r.add_argument("numbers", nargs="+")
-    sub.add_parser("rebuild", help="re-sync the song list with the Music folder")
+    sub.add_parser(
+        "rebuild",
+        help="fix the song list after editing iPod_Control/Music by hand",
+        description="Drop songs whose file is gone and append files not yet listed. "
+        "Copies or deletes no music.",
+    )
     b = sub.add_parser("backup", help="back up the database (--full: all music too)")
     b.add_argument("--full", action="store_true")
     args = p.parse_args()
